@@ -1,5 +1,5 @@
 {
-  "education": [{"id": 2, "school": "Texas A&M University", "degree": "B.S. in Electronic Systems Engineering  |  3.3 GPA", "year": "AUG. 2023 - DEC. 2027", "description": "Focused on Embedded Design, Power Systems, Microcontrollers, and Software Development. Relevant coursework: Analog & Digital Electronics, Circuit Analysis, Microcontroller Architecture, Embedded Systems Software, Electronic Instrumentation, Electronics Testing, Electromagnetics & High-Frequency Systems, Power Systems & Circuits, Wireless Transmission Systems."}],
+  "education": [{"id": 2, "school": "Texas A&M University", "degree": "B.S. in Electronic Systems Engineering  |  3.34 GPA", "year": "AUG. 2023 - DEC. 2027", "description": "Focused on Embedded Design, Power Systems, Microcontrollers, and Software Development. Relevant coursework: Analog & Digital Electronics, Circuit Analysis, Microcontroller Architecture, Embedded Systems Software, Electronic Instrumentation, Electronics Testing, Electromagnetics & High-Frequency Systems, Power Systems & Circuits, Wireless Transmission Systems."}],
   "experience": [
     {
       "id": 1,

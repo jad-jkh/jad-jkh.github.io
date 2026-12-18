@@ -77,6 +77,55 @@
       @keyframes jad-ring-flash { 0% { opacity: 0; } 30% { opacity: .85; } 100% { opacity: 0; } }
       @keyframes jad-ring-star { 0% { scale: 0; opacity: 0; rotate: 0deg; } 35% { scale: 1; opacity: 1; } 100% { scale: 0; opacity: 0; rotate: 90deg; } }
       @media (prefers-reduced-motion: reduce) { .jad-logo.is-shining .jad-ring-flash, .jad-logo.is-shining .jad-ring-star { animation: none; } }
+
+      /* Lighter hero: name, one line, Resume + LinkedIn. The rest lives in #about (built by the script at the end of body). */
+      #hero .hero-tagline:not(.hero-portfolio), #hero .zkk-cta, #hero .jadsim-card { display: none; }
+      #about { background: #e0f2fe; }
+      .about-grid { display: grid; gap: 2.5rem; align-items: center; }
+      @media (min-width: 900px) { .about-grid { grid-template-columns: 1.3fr 1fr; gap: 3.5rem; } }
+      .about-label { font-family: var(--font-display); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+      .about-label::before { content: ""; flex-shrink: 0; width: 28px; height: 4px; background: currentColor; }
+      .about-text h3 { font-size: clamp(.8rem, 4.4vw, 1.75rem); font-weight: 900; line-height: 1.3; margin-bottom: 1.25rem; white-space: nowrap; }
+      .about-text p { font-size: 1.1rem; line-height: 1.65; margin-bottom: 1rem; color: #222; }
+      .about-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+      .about-chip { border: 2px solid #000; background: #fef9c3; padding: .4rem .7rem; font-weight: 600; font-size: .95rem; box-shadow: 3px 3px 0 #000; }
+      .about-photo { margin: 0; background: #fff; border: 4px solid #000; box-shadow: 8px 8px 0 #000; padding: .75rem .75rem 0; }
+      .about-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid #000; }
+      .about-photo figcaption { font-family: var(--font-display); font-size: 11px; padding: .7rem 0; text-align: center; }
+      /* Photo row (medal + Madrid), then the Instagram button */
+      .about-photo-wide img { aspect-ratio: 4 / 3; }
+      .about-ig { margin: 3.5rem auto 0; max-width: 1000px; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+      .about-ig .about-photo { width: calc(50% - .65rem); padding: .5rem .5rem 0; box-shadow: 6px 6px 0 #000; }
+      @media (min-width: 768px) { .about-ig { gap: 2.25rem; } .about-ig .about-photo { width: calc(33.333% - 1.5rem); } }
+      .about-ig .about-photo:nth-child(odd) { rotate: -1.5deg; }
+      .about-ig .about-photo:nth-child(even) { rotate: 1.5deg; }
+      .about-ig .about-photo img { aspect-ratio: 4 / 5; object-position: center 30%; }
+      .about-ig .about-photo figcaption { font-size: 9px; line-height: 1.5; padding: .55rem .2rem; }
+      .about-ig-cta { margin-top: 2.5rem; text-align: center; }
+      .about-ig-link { display: inline-flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; border: 3px solid #000; padding: .8rem 1.2rem;
+        background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); font-family: var(--font-display); font-size: 12px; box-shadow: 5px 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+      .about-ig-link:hover, .about-ig-link:focus-visible { transform: translateY(-3px); box-shadow: 7px 7px 0 #000; }
+      .about-ig-link svg { width: 22px; height: 22px; }
+      /* ZKK: dark green card, video walkthrough + link */
+      .about-zkk { margin-top: 4rem; background: #01340b; color: #fff; border: 4px solid #000; box-shadow: 10px 10px 0 #000; padding: 1.5rem; display: grid; gap: 1.75rem; align-items: center; }
+      @media (min-width: 900px) { .about-zkk { grid-template-columns: 1.5fr 1fr; padding: 2rem; gap: 2.5rem; } }
+      .about-zkk video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 3px solid #000; box-shadow: 6px 6px 0 rgba(0,0,0,.5); }
+      .about-zkk-logo { height: 44px; width: auto; margin-bottom: 1rem; }
+      .about-zkk p { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.25rem; color: #e7efe8; }
+      .about-zkk-link { display: inline-flex; align-items: center; gap: .6rem; background: #facc15; color: #000; text-decoration: none; border: 3px solid #000;
+        padding: .75rem 1.1rem; font-family: var(--font-display); font-size: 12px; box-shadow: 5px 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+      .about-zkk-link:hover, .about-zkk-link:focus-visible { transform: translateY(-3px); box-shadow: 7px 7px 0 #000; background: #fff; }
+      /* ZKK extras: sample report pages (side-scrolling strip) + business cards */
+      .about-zkk-extra { grid-column: 1 / -1; min-width: 0; border-top: 2px solid rgba(255,255,255,.2); padding-top: 1.75rem; }
+      .zkk-pages { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .25rem .5rem 1rem .25rem; }
+      .zkk-pages a { flex: 0 0 140px; scroll-snap-align: start; background: #fff; border: 3px solid #000; box-shadow: 5px 5px 0 #000; transition: transform .15s; }
+      @media (min-width: 768px) { .zkk-pages a { flex-basis: 170px; } }
+      .zkk-pages a:hover, .zkk-pages a:focus-visible { transform: translateY(-4px); }
+      .zkk-pages img { display: block; width: 100%; aspect-ratio: 1545 / 2000; object-fit: cover; object-position: top; }
+      .zkk-hint { font-size: .9rem; color: #c9d8cb; margin: .25rem 0 1.75rem; }
+      .zkk-cards { display: grid; gap: 1.25rem; }
+      @media (min-width: 640px) { .zkk-cards { grid-template-columns: 1fr 1fr; } }
+      .zkk-cards img { display: block; width: 100%; border-radius: 8px; border: 3px solid #000; box-shadow: 6px 6px 0 #000; }
     </style>
 
     <!-- POLISH: cleanup layer. Each numbered rule is independent; delete a rule (or this whole block) to undo it. -->
@@ -365,6 +414,105 @@
         if (redirect && redirect !== location.href) {
           history.replaceState(null, null, redirect);
         }
+      })();
+    </script>
+
+    <!-- About section: added after the React app renders #hero. The hero's ZKK button and jadSim card are hidden by CSS.
+         ponytail: lives outside the bundle because the app's source isn't in this repo; move into the app if it ever is. -->
+    <script>
+      (function () {
+        function build() {
+          var hero = document.getElementById('hero');
+          if (!hero) return false;
+          addNav();
+          // Hero line: say what this site is (React's own tagline is hidden by CSS)
+          var tag = hero.querySelector('.hero-tagline:not(.hero-portfolio)');
+          if (tag && !hero.querySelector('.hero-portfolio')) {
+            var hp = document.createElement('p');
+            hp.className = tag.className + ' hero-portfolio';
+            hp.innerHTML = '<strong>Welcome to my personal &amp; professional portfolio</strong>';
+            tag.after(hp);
+          }
+          if (document.getElementById('about')) return true;
+          var s = document.createElement('section');
+          s.id = 'about';
+          s.className = 'py-24 border-y-4 border-black relative';
+          s.innerHTML =
+            '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">' +
+              '<div class="mb-12 text-center"><div class="inline-block relative">' +
+                '<h2 class="text-3xl md:text-5xl font-black relative z-10 pixel-text-shadow text-black">ABOUT</h2>' +
+                '<div class="absolute -bottom-2 -right-2 w-full h-full bg-yellow-400 -z-0 border-2 border-black"></div>' +
+              '</div><p class="mt-4 text-xl md:text-2xl font-[family-name:var(--font-body)] max-w-2xl mx-auto text-muted-foreground">who I am &amp; what I love doing</p></div>' +
+              '<div class="about-grid">' +
+                '<div class="about-text">' +
+                  '<div class="about-label">Who I am</div>' +
+                  '<h3>Jad, Chad with a J.</h3>' +
+                  '<p>I&rsquo;m an Electronic Systems Engineering major from Texas A&amp;M. Among many things, I like experiencing new cultures, trying new things and being spontaneous, usually all at once.</p>' +
+                  '<p>Case in point: I ran the College Station Half Marathon after only three weeks of training and 20 total runs. My legs had some notes for me afterward, but I crossed the finish line with my arms wide open.</p>' +
+                  '<p>I travel on a whim, too: a random three days in London, Banff on one day&rsquo;s notice, Madrid, and Niagara Falls at night. I&rsquo;m always looking for the next new thing to do, so the list keeps growing.</p>' +
+                '</div>' +
+                '<figure class="about-photo about-photo-wide"><img src="./images/half-marathon-finish.jpg" alt="Jad crossing the finish line of the College Station Half Marathon, arms wide open" loading="lazy"><figcaption>College Station Half Marathon</figcaption></figure>' +
+              '</div>' +
+              '<div class="about-ig">' +
+                [['half-marathon-medal.jpg', '3 weeks of training later', 'Jad with his half marathon finisher medal'],
+                 ['trip-niagara.jpg', 'Niagara Falls, Canada', 'Jad at Niagara Falls at night'],
+                 ['trip-london.jpg', 'Random 3 day trip to London', 'Jad next to a red phone box and Big Ben in London'],
+                 ['jad_w_spain.jpg', 'Madrid, Spain', 'Jad in front of the Royal Palace of Madrid'],
+                 ['trip-banff.jpg', '1 day notice trip to Banff, Canada', 'Jad hiking above a turquoise lake in Banff']]
+                  .map(function (x) { return '<figure class="about-photo"><img src="./images/' + x[0] + '" alt="' + x[2] + '" loading="lazy"><figcaption>' + x[1] + '</figcaption></figure>'; }).join('') +
+              '</div>' +
+              '<div class="about-ig-cta"><a class="about-ig-link" href="https://www.instagram.com/jad.jkh" aria-label="Instagram: @jad.jkh" target="_blank" rel="noopener noreferrer">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>' +
+                '@jad.jkh</a></div>' +
+              '<div class="about-zkk">' +
+                '<video src="./images/zkk-walkthrough.mp4" poster="./images/zkk-walkthrough-poster.jpg" muted loop playsinline controls preload="none" aria-label="Scrolling walkthrough of the ZKK Consulting website"></video>' +
+                '<div>' +
+                  '<div class="about-label">What I co-founded</div>' +
+                  '<img class="about-zkk-logo" src="./images/ZKK_logo_white.png" alt="ZKK Consulting">' +
+                  '<p>ZKK Consulting is the research firm I co-founded. We map patents, competitors and part costs so hardware and medical-device teams know whether a product can reach market before they invest, from sources they can check.</p>' +
+                  '<a class="about-zkk-link" href="https://zkkconsulting.com" target="_blank" rel="noopener noreferrer">Visit zkkconsulting.com &rarr;</a>' +
+                '</div>' +
+                '<div class="about-zkk-extra">' +
+                  '<div class="about-label">Sample report</div>' +
+                  '<div class="zkk-pages">' +
+                    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) {
+                      return '<a href="./images/zkk/report-' + n + '.jpg" target="_blank" rel="noopener"><img src="./images/zkk/report-' + n + '.jpg" alt="Sample report, page ' + n + '" loading="lazy"></a>';
+                    }).join('') +
+                  '</div>' +
+                  '<p class="zkk-hint"><b>Wrist-Worn Fall Detection.</b> Swipe through the pages, or tap one to open it full size.</p>' +
+                  '<div class="about-label">Business cards</div>' +
+                  '<div class="zkk-cards">' +
+                    '<img src="./images/zkk/card-front.jpg" alt="ZKK Consulting business card, front: Research that makes the next decision clearer" loading="lazy">' +
+                    '<img src="./images/zkk/card-back.jpg" alt="ZKK Consulting business card, back: Jad Haddad, Co-Founder, +1 (972) 469-0231, jad@zkkconsulting.com" loading="lazy">' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          // play the walkthrough only while it's on screen
+          var vid = s.querySelector('video');
+          if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            new IntersectionObserver(function (es) { es[0].isIntersecting ? vid.play().catch(function () {}) : vid.pause(); }, { threshold: .4 }).observe(vid);
+          }
+          hero.after(s);
+          return true;
+        }
+        // Nav (desktop + the mobile menu, which renders when opened): add "About" before "Education"
+        function addNav() {
+          document.querySelectorAll('nav a[href="#education"]').forEach(function (a) {
+            if (a.previousElementSibling && a.previousElementSibling.getAttribute('href') === '#about') return;
+            var b = a.cloneNode(true);
+            b.href = '#about'; b.textContent = 'About';
+            // the clone has none of React's handlers, so close the mobile menu ourselves (its toggle is the only nav button)
+            b.addEventListener('click', function () {
+              var t = document.querySelector('nav button.md\\:hidden');
+              if (t && t.offsetParent) t.click();
+            });
+            a.before(b);
+          });
+        }
+        build();
+        var mo = new MutationObserver(build);
+        mo.observe(document.body, { childList: true, subtree: true });
       })();
     </script>
 
