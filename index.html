@@ -117,14 +117,13 @@
       .about-zkk-link:hover, .about-zkk-link:focus-visible { transform: translateY(-3px); box-shadow: 7px 7px 0 #000; background: #fff; }
       /* ZKK extras: sample report pages (side-scrolling strip) + business cards */
       .about-zkk-extra { grid-column: 1 / -1; min-width: 0; border-top: 2px solid rgba(255,255,255,.2); padding-top: 1.75rem; }
-      .zkk-pages { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .25rem .5rem 1rem .25rem; }
-      .zkk-pages a { flex: 0 0 140px; scroll-snap-align: start; background: #fff; border: 3px solid #000; box-shadow: 5px 5px 0 #000; transition: transform .15s; }
-      @media (min-width: 768px) { .zkk-pages a { flex-basis: 170px; } }
-      .zkk-pages a:hover, .zkk-pages a:focus-visible { transform: translateY(-4px); }
-      .zkk-pages img { display: block; width: 100%; aspect-ratio: 1545 / 2000; object-fit: cover; object-position: top; }
-      .zkk-hint { font-size: .9rem; color: #c9d8cb; margin: .25rem 0 1.75rem; }
+      .about-zkk-extra { display: grid; gap: 2.5rem; align-items: start; }
+      @media (min-width: 900px) { .about-zkk-extra { grid-template-columns: 1fr 1.4fr; gap: 3rem; } }
+      .zkk-doc-link { display: block; max-width: 300px; margin-bottom: 1.5rem; background: #fff; border: 3px solid #000; box-shadow: 8px 8px 0 #000; transition: transform .15s, box-shadow .15s; }
+      .zkk-doc-link:hover, .zkk-doc-link:focus-visible { transform: translateY(-4px); box-shadow: 10px 12px 0 #000; }
+      .zkk-doc-link img { display: block; width: 100%; }
       .zkk-cards { display: grid; gap: 1.25rem; }
-      @media (min-width: 640px) { .zkk-cards { grid-template-columns: 1fr 1fr; } }
+      
       .zkk-cards img { display: block; width: 100%; border-radius: 8px; border: 3px solid #000; box-shadow: 6px 6px 0 #000; }
     </style>
 
@@ -473,17 +472,17 @@
                   '<a class="about-zkk-link" href="https://zkkconsulting.com" target="_blank" rel="noopener noreferrer">Visit zkkconsulting.com &rarr;</a>' +
                 '</div>' +
                 '<div class="about-zkk-extra">' +
-                  '<div class="about-label">Sample report</div>' +
-                  '<div class="zkk-pages">' +
-                    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) {
-                      return '<a href="./images/zkk/report-' + n + '.jpg" target="_blank" rel="noopener"><img src="./images/zkk/report-' + n + '.jpg" alt="Sample report, page ' + n + '" loading="lazy"></a>';
-                    }).join('') +
+                  '<div class="zkk-doc">' +
+                    '<div class="about-label">Read a sample report</div>' +
+                    '<a class="zkk-doc-link" href="./images/zkk/zkk-sample-report.pdf" target="_blank" rel="noopener"><img src="./images/zkk/report-cover.jpg" alt="ZKK sample report cover: Wrist-Worn Fall Detection" loading="lazy"></a>' +
+                    '<a class="about-zkk-link" href="./images/zkk/zkk-sample-report.pdf" target="_blank" rel="noopener">Open the PDF &rarr;</a>' +
                   '</div>' +
-                  '<p class="zkk-hint"><b>Wrist-Worn Fall Detection.</b> Swipe through the pages, or tap one to open it full size.</p>' +
-                  '<div class="about-label">Business cards</div>' +
+                  '<div class="zkk-card">' +
+                    '<div class="about-label">My business card</div>' +
                   '<div class="zkk-cards">' +
                     '<img src="./images/zkk/card-front.jpg" alt="ZKK Consulting business card, front: Research that makes the next decision clearer" loading="lazy">' +
                     '<img src="./images/zkk/card-back.jpg" alt="ZKK Consulting business card, back: Jad Haddad, Co-Founder, +1 (972) 469-0231, jad@zkkconsulting.com" loading="lazy">' +
+                  '</div>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
